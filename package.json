@@ -1,0 +1,39 @@
+{
+  "name": "portfolio-microfrontends",
+  "private": true,
+  "workspaces": [
+    "host",
+    "home",
+    "about",
+    "projects",
+    "contact"
+  ],
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "scripts": {
+    "install:all": "npm install",
+    "clean": "npm run clean:host && npm run clean:home && npm run clean:about && npm run clean:projects && npm run clean:contact",
+    "clean:host": "cd host && rm -rf node_modules package-lock.json",
+    "clean:home": "cd home && rm -rf node_modules package-lock.json",
+    "clean:about": "cd about && rm -rf node_modules package-lock.json",
+    "clean:projects": "cd projects && rm -rf node_modules package-lock.json",
+    "clean:contact": "cd contact && rm -rf node_modules package-lock.json",
+    "kill:ports": "taskkill /f /im node.exe 2>nul || true",
+    "start:dev": "npm run kill:ports && npm run start:all",
+    "start:all": "concurrently --kill-others \"npm:start:home\" \"npm:start:about\" \"npm:start:projects\" \"npm:start:contact\" \"npm:start:host\"",
+    "start:host": "npm --workspace host start",
+    "start:home": "npm --workspace home start",
+    "start:about": "npm --workspace about start",
+    "start:projects": "npm --workspace projects start",
+    "start:contact": "npm --workspace contact start",
+    "reinstall": "npm run clean:all && npm install && npm install --workspaces",
+    "reinstall:projects": "npm run clean:projects && npm install --workspace projects"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+
+
